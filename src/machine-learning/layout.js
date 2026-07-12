@@ -1,10 +1,29 @@
 import * as PIXI from 'pixi.js';
 
 export function buildLayout(app) {
+    const hudEl = document.createElement('div');
+    hudEl.id = 'ml-hud';
+    hudEl.style.position = 'fixed';
+    hudEl.style.top = '16px';
+    hudEl.style.right = '16px';
+    hudEl.style.zIndex = '2000';
+    hudEl.style.padding = '12px 14px';
+    hudEl.style.borderRadius = '8px';
+    hudEl.style.background = 'rgba(0, 0, 0, 0.82)';
+    hudEl.style.color = '#ffffff';
+    hudEl.style.fontFamily = 'monospace';
+    hudEl.style.fontSize = '16px';
+    hudEl.style.lineHeight = '1.35';
+    hudEl.style.whiteSpace = 'pre-wrap';
+    hudEl.style.pointerEvents = 'none';
+    hudEl.style.maxWidth = '360px';
+    document.body.appendChild(hudEl);
+
     // Container for HUD
     const hud = new PIXI.Container();
     hud.y = 16;
     hud.zIndex = 1000;
+    hud.alpha = 1;
 
     // Score Text
     const scoreText = new PIXI.Text({
@@ -23,11 +42,12 @@ export function buildLayout(app) {
         text: 'Predictions:',
         style: {
             fontFamily: 'monospace',
-            fontSize: 16,
-            fill: 0xfff666,
-            stroke: 0x333300,
+            fontSize: 18,
+            fill: 0xffffff,
+            stroke: { color: 0x000000, width: 4 },
             wordWrap: true,
             wordWrapWidth: 420,
+            align: 'left',
         }
     });
     predictionsText.y = 36;
@@ -51,9 +71,12 @@ export function buildLayout(app) {
         if (!predictions || predictions.length === 0) return 'Predictions: none';
 
         return 'Predictions:\n' + predictions
-            .map(({ label, score, bbox }) => {
-                const confidence = Math.round(score * 100);
-                const [x, y] = bbox || [0, 0];
+            .map((prediction) => {
+                const label = prediction.label || 'unknown';
+                const confidence = Math.round((prediction.score || 0) * 100);
+                const [x, y] = Array.isArray(prediction.bbox)
+                    ? prediction.bbox
+                    : [prediction.x ?? 0, prediction.y ?? 0];
                 return `${label} ${confidence}% (${Math.round(x)}, ${Math.round(y)})`;
             })
             .join('\n');
@@ -63,6 +86,7 @@ export function buildLayout(app) {
     function updateHUD(data) {
         scoreText.text = `Score: ${data.score}`;
         predictionsText.text = formatPredictions(data.predictions);
+        hudEl.textContent = `Score: ${data.score}\n${formatPredictions(data.predictions)}`;
         positionHUD();
     }
 

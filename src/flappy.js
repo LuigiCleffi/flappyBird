@@ -58,7 +58,7 @@ class Barreiras {
             new ParDeBarreiras(altura, abertura, largura + espaco * 3)
         ]
 
-        const deslocamento = 4
+        const deslocamento = 2
         this.animar = () => {
             this.pares.forEach(par => {
                 par.setX(par.getX() - deslocamento)
@@ -103,7 +103,7 @@ class Passaro {
     setY = y => this.sprite.y = y
 
     animar() {
-        const novoY = this.getY() + (this.voando ? -8 : 5)
+        const novoY = this.getY() + (this.voando ? -4 : 2)
         const alturaMaxima = this.alturaJogo - this.sprite.height / 2
 
         if (novoY <= this.sprite.height / 2) {
@@ -288,6 +288,7 @@ async function iniciarJogo() {
 
     areaDoJogo.innerHTML = ''
     areaDoJogo.appendChild(app.canvas)
+    window.__flappyApp = app
 
     const fundo = new PIXI.Graphics()
     fundo.beginFill(0x00bfff)
