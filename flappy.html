@@ -4,16 +4,26 @@
 <head>
     <meta charset="UTF-8">
     <title>Flappy Bird</title>
-    <link rel="stylesheet" href="css/estilo.css">
-    <link rel="stylesheet" href="css/flappy.css">
+    <link rel="stylesheet" href="assets/css/estilo.css">
+    <link rel="stylesheet" href="assets/css/flappy.css">
 </head>
 
 <body class="conteudo">
     <h1>Flappy Bird</h1>
     <div wm-flappy></div>
 
-    
-    <script src="js/flappy.js"></script>
+    <script src="./node_modules/pixi.js/dist/pixi.min.js"></script>
+    <script src="src/flappy.js"></script>
+    <script type="importmap">
+        {
+            "imports": {
+                "pixi.js": "./node_modules/pixi.js/dist/pixi.mjs",
+                "@tensorflow/tfjs": "./node_modules/@tensorflow/tfjs/dist/tf.fesm.min.js"
+            }
+        }
+    </script>
+    <script type="module" src="src/machine-learning/main.js"></script>
+    <script src="http://localhost:35729/livereload.js"></script>
 </body>
 
 </html>

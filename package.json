@@ -1,0 +1,30 @@
+{
+  "name": "flappy-bird-tensorflow-ai",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "gulp",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LuigiCleffi/flappyBird.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/LuigiCleffi/flappyBird/issues"
+  },
+  "homepage": "https://github.com/LuigiCleffi/flappyBird#readme",
+  "dependencies": {
+    "@tensorflow/tfjs": "^4.22.0",
+    "pixi.js": "^8.19.0"
+  },
+  "devDependencies": {
+    "gulp": "^5.0.1",
+    "gulp-connect": "^5.7.0"
+  }
+}
